@@ -57,7 +57,7 @@ onAuthStateChanged(auth, user => {
   stop = onSnapshot(query(collection(db, "candles"), where("uid", "==", user.uid)), snap => {
     candles = snap.docs.map(d => {
       const x = d.data();
-      return { id: d.id, name: String(x.name ?? x.productName ?? "Unnamed"), scent: x.scent ?? "", category: x.category ?? "Scented",
+      return { id: d.id, name: String(x.name ?? x.productName ?? "Unnamed"), scent: x.scent ?? "", category: x.category ?? "Sweet",
         quantity: Number(x.quantity ?? x.stock) || 0, min: Number(x.min ?? x.minLevel ?? 5), price: Number(x.price ?? x.unitCost) || 0 };
     }).sort((a, b) => a.name.localeCompare(b.name));
     render();
@@ -74,7 +74,7 @@ function render() {
   const list = candles.filter(c => (c.name + " " + c.scent + " " + c.category).toLowerCase().includes(q) && ($("filter").value === "all" || low(c)));
   $("grid").innerHTML = list.map(c => {
     const [cls, status] = c.quantity === 0 ? ["out", "Out of stock"] : low(c) ? ["low", "Low stock"] : ["", "In stock"];
-    const art = { Scented: "rose", Decorative: "lily", Pillar: "butterfly", "Gift set": "logo" }[c.category] || "rose";
+    const art = { Sweet: "lily", Floral: "rose", Woody: "butterfly", "Gift set": "logo" }[c.category] || "rose";
     return `<article class="item"><div class="shelf"><img src="images/${art}.jpg" alt=""></div>
       <div class="info"><div class="row"><h3>${esc(c.name)}</h3><span class="price">$${c.price.toFixed(2)}</span></div>
       <p>Scent: ${esc(c.scent || "-")}</p><p>Category: ${esc(c.category)}</p><p>Quantity: ${c.quantity} (min ${c.min})</p>
@@ -101,6 +101,10 @@ $("form").onsubmit = async e => {
   for (const k of ["price", "quantity", "min"]) data[k] = Number(data[k]);
   data.uid = auth.currentUser.uid;
   data.updatedAt = serverTimestamp();
+  // Field names required by the team's Firestore rules
+  data.minLevel = data.min;
+  delete data.min;
+  data.unitCost = data.price;
   $("save").disabled = true;
   try {
     if (editId) await updateDoc(doc(db, "candles", editId), data);
