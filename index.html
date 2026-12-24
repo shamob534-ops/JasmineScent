@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JasmineScent | Candle Inventory Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="auth">
+  <form class="card" id="authForm">
+    <img class="art" src="images/butterfly.jpg" alt="">
+    <h1>JasmineScent</h1>
+    <p id="authText">Welcome back, let’s light up your shop ♡</p>
+    <label>Email<input id="email" type="email" required></label>
+    <label>Password<input id="password" type="password" minlength="6" required></label>
+    <p class="err" id="authErr" role="alert"></p>
+    <button class="main" id="authBtn">Log in</button>
+    <button type="button" class="link" id="switch">Create a new account</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <aside>
+    <div class="brand"><img src="images/logo.jpg" alt=""> JasmineScent</div>
+    <div class="account"><small id="who"></small><button id="logout">Log out</button></div>
+  </aside>
+  <main id="top">
+    <div class="head"><img src="images/lily.jpg" alt=""><div><h1>Hello, candle lover ♡</h1><p>Your little shelf of cozy glow. Let’s see what’s shining today.</p></div><button class="main" id="add">+ Add a candle</button></div>
+    <div class="stats">
+      <div>Total products<span class="num" id="sTypes">0</span></div>
+      <div>Total stock<span class="num" id="sUnits">0</span></div>
+      <div class="warn">Low stock alerts<span class="num" id="sLow">0</span></div>
+      <div>Total value<span class="num" id="sValue">$0.00</span></div>
+    </div>
+    <section class="panel" id="products">
+      <div class="bar"><h2>My candle shelf ❦</h2><input id="search" placeholder="Search products" aria-label="Search"><select id="filter" aria-label="Stock filter"><option value="all">All statuses</option><option value="low">Low or out of stock</option></select></div>
+      <p class="err" id="appErr" role="alert"></p>
+      <div id="grid"></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="modal">
+  <form id="form">
+    <h2 class="full" id="formTitle"></h2>
+    <label class="full">Name<input name="name" required maxlength="50"></label>
+    <label>Scent<input name="scent" required maxlength="40" placeholder="Vanilla, rose, peach"></label>
+    <div class="full chips" id="chips"><button type="button">Vanilla</button><button type="button">Lavender</button><button type="button">Rose</button><button type="button">Jasmine</button><button type="button">Amber</button><button type="button">Oud</button><button type="button">Caramel</button></div>
+    <label>Category<select name="category"><option>Scented</option><option>Decorative</option><option>Pillar</option><option>Gift set</option></select></label>
+    <label>Price ($)<input name="price" type="number" min="0" step="0.01" required></label>
+    <label>Quantity<input name="quantity" type="number" min="0" step="1" required></label>
+    <label>Min level<input name="min" type="number" min="0" step="1" value="5" required></label>
+    <p class="err full" id="formErr" role="alert"></p>
+    <button type="button" id="cancel">Cancel</button>
+    <button class="main" id="save">Save candle ♡</button>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
